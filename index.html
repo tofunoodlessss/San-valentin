@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+
+  <!-- Fuente pixel -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #1b1b1b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Press Start 2P', cursive;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: #2a2a2a;
+      border: 4px solid #ff4d6d;
+      padding: 30px;
+      text-align: center;
+      width: 420px;
+      animation: popIn 0.8s ease;
+    }
+
+    h1 {
+      font-size: 14px;
+      margin-bottom: 25px;
+      color: #ff7aa2;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 12px 20px;
+      margin: 10px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .no {
+      background: #555;
+      color: white;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    button:active {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+
+    /* Animaciones */
+    @keyframes popIn {
+      0% {
+        transform: scale(0);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* Corazones pixel */
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 12px;
+      animation: floatUp 4s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>¿QUIERES SER MI<br>SAN VALENTÍN? 💖</h1>
+    <button class="yes" onclick="sayYes()">SÍ</button>
+    <button class="no" onclick="sayNo()">NO</button>
+  </div>
+
+  <script>
+    function sayYes() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <h1>💞</h1>
+        <p style="font-size:10px; line-height:1.8;">
+          Eres lo mejor que me ha pasado.<br><br>
+          Gracias por hacer mis días más felices.<br><br>
+          Espero que puedas seguir siendo<br>
+          <strong>mi San Valentín por muchos años más</strong> 💖
+        </p>
+      `;
+    }
+
+    function sayNo() {
+      alert("Esa opción está bugueada 😌");
+    }
+
+    // Crear corazones pixel flotando
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "♥";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 400);
+  </script>
+
+</body>
+</html>
